@@ -1,4 +1,4 @@
-#' Aspirin after Myocardial Infarction
+#' Phenobarbital to Prevent Neonatal Periventricular Haemorrhage
 #'
 #' @description
 #' Meta-analysis on phenobarbital prior to preterm birth for

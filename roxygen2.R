@@ -38,7 +38,14 @@ check()
 # (6) Check examples
 #
 
-setwd("..")
+pkg_dir <- getwd()
+setwd(tempdir())
+pkg_dir
+getwd()
+#
 library(numDeriv)
-run_examples("metasens", run_dontrun = TRUE, run_donttest = TRUE)
+run_examples(pkg_dir, run_dontrun = TRUE, run_donttest = TRUE)
 warnings()
+#
+setwd(pkg_dir)
+

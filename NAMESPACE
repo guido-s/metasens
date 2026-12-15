@@ -27,38 +27,44 @@ export(print.summary.copas)
 export(summary.copas)
 export(summary.limitmeta)
 importFrom(grDevices,contourLines)
-importFrom(graphics,abline)
-importFrom(graphics,axTicks)
-importFrom(graphics,axis)
-importFrom(graphics,box)
-importFrom(graphics,contour)
-importFrom(graphics,curve)
-importFrom(graphics,legend)
-importFrom(graphics,mtext)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,points)
-importFrom(graphics,polygon)
-importFrom(graphics,segments)
-importFrom(graphics,title)
-importFrom(meta,ci)
-importFrom(meta,forest)
-importFrom(meta,funnel)
-importFrom(meta,gs)
-importFrom(meta,metabias)
-importFrom(meta,metabin)
-importFrom(meta,metagen)
-importFrom(stats,coefficients)
-importFrom(stats,dnorm)
-importFrom(stats,lm)
-importFrom(stats,loess)
-importFrom(stats,optim)
-importFrom(stats,pchisq)
-importFrom(stats,pnorm)
-importFrom(stats,qlogis)
-importFrom(stats,qnorm)
-importFrom(stats,qt)
-importFrom(stats,sd)
-importFrom(stats,update)
-importFrom(stats,var)
-importFrom(stats,vcov)
+importFrom(graphics,
+  abline,
+  axTicks,
+  axis,
+  box,
+  contour,
+  curve,
+  legend,
+  mtext,
+  par,
+  plot,
+  points,
+  polygon,
+  segments,
+  title
+)
+importFrom(meta,
+  ci,
+  forest,
+  funnel,
+  gs,
+  metabias,
+  metabin,
+  metagen
+)
+importFrom(stats,
+  coefficients,
+  dnorm,
+  lm,
+  loess,
+  optim,
+  pchisq,
+  pnorm,
+  qlogis,
+  qnorm,
+  qt,
+  sd,
+  update,
+  var,
+  vcov
+)

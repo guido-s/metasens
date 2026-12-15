@@ -3,7 +3,7 @@
 \docType{data}
 \name{Crowther2003}
 \alias{Crowther2003}
-\title{Aspirin after Myocardial Infarction}
+\title{Phenobarbital to Prevent Neonatal Periventricular Haemorrhage}
 \format{
 A data frame with the following columns:
 \tabular{rl}{

@@ -1,3 +1,10 @@
+## metasens, version 1.5-4 (2026-mm-dd)
+
+### User-visible changes
+
+* correct title of dataset Crowther2003
+
+
 ## metasens, version 1.5-3 (2025-05-02)
 
 ### Major changes
