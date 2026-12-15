@@ -102,7 +102,7 @@
 #'
 #' @keywords package
 #'
-#' @importFrom meta ci forest funnel gs metabias metabin metagen
+#' @importFrom meta ci forest funnel gs metabias metabin metagen backtransf
 #' @importFrom stats coefficients dnorm lm loess optim pchisq pnorm qlogis qnorm qt sd update var vcov
 
 "_PACKAGE"
