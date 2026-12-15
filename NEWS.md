@@ -4,6 +4,12 @@
 
 * correct title of dataset Crowther2003
 
+### Bug fixes
+
+* Fix missing `backtransf()` error in print and summary methods when
+  **metasens** is used without attaching it with `library(metasens)`
+    (issue [#1](https://github.com/guido-s/metasens/issues/1)).
+
 
 ## metasens, version 1.5-3 (2025-05-02)
 
