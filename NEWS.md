@@ -6,6 +6,12 @@
 
 ### Bug fixes
 
+* lfkindex(), doiplot():
+  - drop studies with missing or invalid treatment effect or standard error
+    before the calculation and ignore excluded studies; previously, these
+    studies resulted in a wrong LFK index or an error
+    (issue [#3](https://github.com/guido-s/metasens/issues/3))
+
 * Fix missing `backtransf()` error in print and summary methods when
   **metasens** is used without attaching it with `library(metasens)`
     (issue [#1](https://github.com/guido-s/metasens/issues/1)).

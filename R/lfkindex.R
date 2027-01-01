@@ -14,6 +14,12 @@
 #'   \code{print.default}.
 #' @param \dots Additional arguments (ignored).
 #' 
+#' @details
+#' Studies with a missing or infinite treatment effect as well as studies
+#' with a missing, infinite or zero standard error are dropped with a
+#' warning. Studies excluded from the meta-analysis (see argument
+#' \code{exclude} in \code{\link[meta]{metagen}}) are not considered.
+#' 
 #' @return
 #' An object of class \code{"lfkindex"} with corresponding
 #' \code{print} function. The object is a list containing the
@@ -24,7 +30,8 @@
 #' \item{abs.zscore}{Absolute value of z-score.}
 #' \item{N, MidRank, percentile, zscore}{Quantities used to calculate
 #'   LFK index.}
-#' \item{TE, seTE}{Estimated treatment effect, standard error.}
+#' \item{TE, seTE}{Estimated treatment effect, standard error (only
+#'   studies used in the calculation, sorted by treatment effect).}
 #' \item{version}{Version of R package metasens used to create
 #'   object.}
 #' 
@@ -102,6 +109,28 @@ lfkindex <- function(TE, seTE, data = NULL) {
   
   
   ##
+  ## Only keep studies contributing to the LFK index
+  ##
+  if (!is.null(x$exclude)) {
+    TE <- TE[!x$exclude]
+    seTE <- seTE[!x$exclude]
+  }
+  ##
+  sel <- is.finite(TE) & is.finite(seTE) & seTE > 0
+  if (any(!sel))
+    warning(paste(sum(!sel),
+                  "observation(s) dropped due to missing or invalid values"))
+  ##
+  TE <- TE[sel]
+  seTE <- seTE[sel]
+  ##
+  if (length(TE) < 2)
+    stop("LFK index requires at least two studies with valid ",
+         "treatment effect and standard error.",
+         call. = FALSE)
+  
+  
+  ##
   ## Calculate LFK index
   ##
   o <- order(TE)
@@ -120,12 +149,7 @@ lfkindex <- function(TE, seTE, data = NULL) {
   percentile <- (MidRank - 0.5) / sum(N, na.rm = TRUE)
   zscore <- qnorm(percentile)
   abs.zscore <- abs(zscore)
-  #
-  sel <- !is.na(zscore) & !is.na(zscore)
-  if (length(zscore) != sum(sel))
-    warning(paste(length(zscore) - sum(sel),
-                  "observation(s) dropped due to missing values"))  #
-  #
+  ##
   TE.j <- TE[which.min(abs.zscore)]
   ##
   lfkindex <-

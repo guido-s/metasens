@@ -36,13 +36,20 @@ following components:
 \item{abs.zscore}{Absolute value of z-score.}
 \item{N, MidRank, percentile, zscore}{Quantities used to calculate
   LFK index.}
-\item{TE, seTE}{Estimated treatment effect, standard error.}
+\item{TE, seTE}{Estimated treatment effect, standard error (only
+  studies used in the calculation, sorted by treatment effect).}
 \item{version}{Version of R package metasens used to create
   object.}
 }
 \description{
 Implementation of the LFK index test proposed by Furuya-Kanamori
 et al. (2018) to evaluate bias in meta-analysis.
+}
+\details{
+Studies with a missing or infinite treatment effect as well as studies
+with a missing, infinite or zero standard error are dropped with a
+warning. Studies excluded from the meta-analysis (see argument
+\code{exclude} in \code{\link[meta]{metagen}}) are not considered.
 }
 \examples{
 # Example from Furuya-Kanamori et al. (2018)
